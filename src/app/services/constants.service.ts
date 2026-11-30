@@ -3,6 +3,7 @@ import { environment } from '../../environments/environments';
 import { AreaViewModel } from '../models/AreaViewModel';
 import { OrganizationViewModel } from '../models/OrganizationViewModel';
 import { UserViewModel } from '../models/UserViewModel';
+import { ClientConfigViewModel } from '../models/ClientConfigViewModel';
 import {UserRole} from "../models/UserRole";
 import FadeoutUtils from '../shared/utilities/FadeoutUtils';
 
@@ -37,6 +38,13 @@ export class ConstantsService {
   getUser(): UserViewModel {
     return this.m_oUser;
   }
+
+  getConfig(): ClientConfigViewModel {
+    return {
+      activateSubscriptions: this.m_oUser?.config?.activateSubscriptions ?? true,
+    };
+  }
+
   getUserRole(): UserRole {
     if(this.m_oUser){
       return this.m_oUser.role;

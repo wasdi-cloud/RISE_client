@@ -165,6 +165,9 @@ export class RiseUserMenuComponent implements OnInit {
           this.m_aoMenuItems = DefaultMenuItems;
         }
       }
+      if (!this.m_oConstantsService.getConfig().activateSubscriptions) {
+        this.m_aoMenuItems = this.m_aoMenuItems.filter(oItem => oItem.name !== 'subscriptions');
+      }
     };
 
     const resolveUserRoleAndApplyMenu = (sPath: string): void => {
@@ -174,6 +177,7 @@ export class RiseUserMenuComponent implements OnInit {
       } else {
         this.m_oUserService.getUser().subscribe({
           next: (user) => {
+            this.m_oConstantsService.setUser(user);
             const oUserRole = user.role;
             applyMenuByPathAndRole(sPath, oUserRole);
           },

@@ -10,6 +10,7 @@ import {
   ConfirmInvitedUserRegistrationComponent
 } from './views/confirm-invited-user-registration/confirm-invited-user-registration.component';
 import {authGuard} from './auth/auth.guard';
+import {subscriptionsGuard} from './auth/subscriptions.guard';
 import {isLoggedGuard} from './auth/is-logged.guard';
 import {
   ConfirmAdminRegistrationComponent
@@ -45,7 +46,7 @@ export const routes: Routes = [
       { path: '', redirectTo: 'user', pathMatch: 'full' }, // default inside /account
       { path: 'user', component: UserAccountComponent },
       { path: 'organization', component: UserOrganizationComponent },
-      { path: 'subscriptions', component: UserSubscriptionsComponent },
+      { path: 'subscriptions', component: UserSubscriptionsComponent, canActivate: [subscriptionsGuard] },
       { path: 'area-of-operations', component: AreaOfOperationsComponent },
     ]
   },

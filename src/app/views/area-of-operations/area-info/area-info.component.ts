@@ -186,6 +186,13 @@ export class AreaInfoComponent implements OnInit,OnDestroy {
         this.m_bSubscriptionCheckLoading = false;
         this.m_bHasValidSubscription = !!oResponse?.canAdd;
 
+        if (!this.m_oConstantsService.getConfig().activateSubscriptions) {
+          if (!this.m_bHasValidSubscription) {
+            this.m_oNotificationService.openInfoDialog(this.m_oTranslate.instant('AREA_OF_OPERATIONS.ERROR_SAVE'), 'danger');
+          }
+          return;
+        }
+
         if (!this.m_bHasValidSubscription) {
           this.m_bRequiresFastCheckout = true;
           this.tryOpenFastCheckoutIfReady();
@@ -218,11 +225,14 @@ export class AreaInfoComponent implements OnInit,OnDestroy {
         }
       },
       error: () => {
-        // Backend contract: unauthorized/internal_server_error means user cannot add area.
         this.m_bSubscriptionCheckLoading = false;
         this.m_bHasValidSubscription = false;
         this.m_oSelectedAvailableSubscription = null;
         this.m_oArea.subscriptionId = '';
+        if (!this.m_oConstantsService.getConfig().activateSubscriptions) {
+          this.m_oNotificationService.openInfoDialog(this.m_oTranslate.instant('AREA_OF_OPERATIONS.ERROR_SAVE'), 'danger');
+          return;
+        }
         this.m_bRequiresFastCheckout = true;
         this.tryOpenFastCheckoutIfReady();
       },
@@ -637,8 +647,10 @@ export class AreaInfoComponent implements OnInit,OnDestroy {
       }
 
       if (!this.m_bHasValidSubscription) {
-        this.m_bRequiresFastCheckout = true;
-        this.tryOpenFastCheckoutIfReady();
+        if (this.m_oConstantsService.getConfig().activateSubscriptions) {
+          this.m_bRequiresFastCheckout = true;
+          this.tryOpenFastCheckoutIfReady();
+        }
         return;
       }
 
@@ -651,7 +663,11 @@ export class AreaInfoComponent implements OnInit,OnDestroy {
       this.m_oArea.publicArea = this.m_asSelectedIsPublic.length > 0;
       this.m_oArea.plugins = this.m_asPluginsSelected;
       this.m_oArea.supportArchive = this.m_bSupportArchiveToggle;
-      this.m_oArea.subscriptionId = this.m_oSelectedAvailableSubscription?.id || '';
+      if (this.m_oConstantsService.getConfig().activateSubscriptions) {
+        this.m_oArea.subscriptionId = this.m_oSelectedAvailableSubscription?.id || '';
+      } else {
+        delete this.m_oArea.subscriptionId;
+      }
 
       // Use addArea for new creation
       this.m_oAreaService.addArea(this.m_oArea).pipe(takeUntil(this.m_oDestroy$)).subscribe({
@@ -660,7 +676,8 @@ export class AreaInfoComponent implements OnInit,OnDestroy {
           this.m_oDialogRef.close(true);
         },
         error: (oError) => {
-          if (oError.error?.errorStringCodes?.[0] === 'ERROR_API_NO_VALID_SUBSCRIPTION') {
+          if (this.m_oConstantsService.getConfig().activateSubscriptions &&
+              oError.error?.errorStringCodes?.[0] === 'ERROR_API_NO_VALID_SUBSCRIPTION') {
             this.m_bHasValidSubscription = false;
             this.m_bRequiresFastCheckout = true;
             this.tryOpenFastCheckoutIfReady();

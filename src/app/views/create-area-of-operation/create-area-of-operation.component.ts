@@ -318,6 +318,7 @@ export class CreateAreaOfOperationComponent implements OnInit, AfterViewInit,OnD
   }
 
   private saveAreaOfOperation() {
+    const bSubscriptionsActive = this.m_oConstantService.getConfig().activateSubscriptions;
     let sMessage = this.m_oTranslate.instant("CREATE_NEW_AREA_OF_OPERATION.SUCCESS_AND_PENDING");
     this.m_oAreaOfOperation.publicArea = this.m_asSelectedIsPublic.length > 0;
 
@@ -331,9 +332,11 @@ export class CreateAreaOfOperationComponent implements OnInit, AfterViewInit,OnD
           this.exitCreatingAreaOfOperation();
         }, error: (oError) => {
           // Here handle no valid subscription
-          if (oError.error.errorStringCodes[0] === 'ERROR_API_NO_VALID_SUBSCRIPTION') {
+          if (bSubscriptionsActive && oError.error?.errorStringCodes?.[0] === 'ERROR_API_NO_VALID_SUBSCRIPTION') {
             //open dialog to invite user to buy new subscription
             this.inviteUserToBuyNewSubscription();
+          } else {
+            this.m_oNotificationService.openInfoDialog(this.m_oTranslate.instant('AREA_OF_OPERATIONS.ERROR_SAVE'), 'danger');
           }
         },
       });

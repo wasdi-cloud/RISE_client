@@ -65,16 +65,20 @@ export class AccountComponent implements OnInit, OnDestroy {
         next: (oResponse) => {
           this.m_oConstantService.setUser(oResponse)
           this.m_aoAccountButtons = AccountBtns.filter(button =>
-            button.role.includes(oResponse.role)
+            button.role.includes(oResponse.role) &&
+            (button.route !== 'subscriptions' || this.m_oConstantService.getConfig().activateSubscriptions)
           );
         },
         error: () => {
-          this.m_aoAccountButtons = AccountBtns;
+          this.m_aoAccountButtons = AccountBtns.filter(button =>
+            button.route !== 'subscriptions' || this.m_oConstantService.getConfig().activateSubscriptions
+          );
         }
       })
     } else {
       this.m_aoAccountButtons = AccountBtns.filter(button =>
-        button.role.includes(oUserRole)
+        button.role.includes(oUserRole) &&
+        (button.route !== 'subscriptions' || this.m_oConstantService.getConfig().activateSubscriptions)
       );
     }
   }

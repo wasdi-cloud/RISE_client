@@ -24,6 +24,7 @@ import {environment} from "../../../environments/environments";
 import {SubscriptionService} from "../../services/api/subscription.service";
 import {Router} from "@angular/router";
 import {Subject, takeUntil} from "rxjs";
+import {ConstantsService} from '../../services/constants.service';
 
 @Component({
   selector: 'area-of-operations',
@@ -57,7 +58,8 @@ export class AreaOfOperationsComponent implements OnInit,OnDestroy {
     private m_oNotificationService: NotificationsDialogsService,
     private m_oTranslate: TranslateService,
     private m_oSubService: SubscriptionService,
-    private m_oRouter: Router
+    private m_oRouter: Router,
+    private m_oConstantsService: ConstantsService,
   ) {
   }
 
@@ -167,7 +169,7 @@ export class AreaOfOperationsComponent implements OnInit,OnDestroy {
   canCreateArea() {
     //this is to limit user for creating more than one area for a limited edition of rise
     //if it is test env and area is 0 , return true
-    if (environment.isTestEnvironment) {
+    if (environment.isTestEnvironment && this.m_oConstantsService.getConfig().activateSubscriptions) {
       if(this.m_aoAreasOfOperations.length < 1){
         return true;
       }else{
@@ -180,6 +182,10 @@ export class AreaOfOperationsComponent implements OnInit,OnDestroy {
 
   }
   hasValidSubscription(){
+    if (!this.m_oConstantsService.getConfig().activateSubscriptions) {
+      this.m_bShouldBuySub = false;
+      return;
+    }
     this.m_oSubService.getSubscriptionsList(true).pipe(takeUntil(this.m_oDestroy$)).subscribe(
       {
         next:(oResponse)=>{

@@ -5,6 +5,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ConstantsService } from '../../services/constants.service';
 import {BrandLogoDirective} from '../../directives/brand-logo.directive';
+import {BrandingService} from '../../services/branding.service';
 
 @Component({
   selector: 'public-navbar',
@@ -14,6 +15,7 @@ import {BrandLogoDirective} from '../../directives/brand-logo.directive';
   styleUrl: './public-navbar.component.css',
 })
 export class PublicNavbarComponent implements OnInit {
+  readonly m_bEmergencyBrand: boolean;
   m_bScrolled: boolean = false;
   m_bMenuOpen: boolean = false;
   m_bLangOpen: boolean = false;
@@ -30,8 +32,11 @@ export class PublicNavbarComponent implements OnInit {
     private m_oRouter: Router,
     private m_oTranslateService: TranslateService,
     private m_oConstantsService: ConstantsService,
+    oBranding: BrandingService,
     @Inject(PLATFORM_ID) private m_oPlatformId: Object
-  ) {}
+  ) {
+    this.m_bEmergencyBrand = oBranding.brand.id === 'emergency';
+  }
 
   /**
    * The user is signed only when the server validated the session (user loaded in the ConstantsService)

@@ -1,5 +1,6 @@
 import {UserRole} from "./UserRole";
 import {RiseViewModel} from "./RiseViewModel";
+import {ClientConfigViewModel} from './ClientConfigViewModel';
 
 
 export class UserViewModel extends RiseViewModel {
@@ -32,6 +33,8 @@ export class UserViewModel extends RiseViewModel {
   organizationId?:string;
 
   invitationStatus?: 'PENDING' | 'EXPIRED' | null;
+
+  config?: Partial<ClientConfigViewModel> | null;
 
   internationalPrefix?:string
   defaultBaseMap?: string;

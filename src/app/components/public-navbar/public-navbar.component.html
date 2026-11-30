@@ -13,21 +13,23 @@
           {{ 'NAVBAR.HOME' | translate }}
         </a>
       </li>
-      <li>
-        <a routerLink="/platform" routerLinkActive="active" (click)="closeMenu()">{{ 'NAVBAR.PLATFORM' | translate }}</a>
-      </li>
-      <li>
-        <a routerLink="/impact-stories" routerLinkActive="active" (click)="closeMenu()">{{ 'NAVBAR.IMPACT_STORIES' | translate }}</a>
-      </li>
-      <li>
-        <a routerLink="/pricing" routerLinkActive="active" (click)="closeMenu()">{{ 'NAVBAR.PRICING' | translate }}</a>
-      </li>
-      <li>
-        <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">{{ 'NAVBAR.ABOUT' | translate }}</a>
-      </li>
-      <li>
-        <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">{{ 'NAVBAR.CONTACT' | translate }}</a>
-      </li>
+      <ng-container *ngIf="!m_bEmergencyBrand">
+        <li>
+          <a routerLink="/platform" routerLinkActive="active" (click)="closeMenu()">{{ 'NAVBAR.PLATFORM' | translate }}</a>
+        </li>
+        <li>
+          <a routerLink="/impact-stories" routerLinkActive="active" (click)="closeMenu()">{{ 'NAVBAR.IMPACT_STORIES' | translate }}</a>
+        </li>
+        <li>
+          <a routerLink="/pricing" routerLinkActive="active" (click)="closeMenu()">{{ 'NAVBAR.PRICING' | translate }}</a>
+        </li>
+        <li>
+          <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">{{ 'NAVBAR.ABOUT' | translate }}</a>
+        </li>
+        <li>
+          <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">{{ 'NAVBAR.CONTACT' | translate }}</a>
+        </li>
+      </ng-container>
     </ul>
 
     <div class="public-nav__actions">
