@@ -1,4 +1,30 @@
 {
+  "ADMIN_DASHBOARD": {
+    "TITLE": "Tableau de bord administrateur",
+    "USERS": "Utilisateurs",
+    "ORGANIZATIONS": "Organisations",
+    "REFRESH": "Actualiser",
+    "LOADING": "Chargement...",
+    "NAME": "Nom",
+    "EMAIL": "E-mail",
+    "USER_ID": "Identifiant utilisateur",
+    "ROLE": "Rôle",
+    "ORGANIZATION_ID": "Identifiant organisation",
+    "ACTIONS": "Actions",
+    "PROTECTED": "Géré en base de données",
+    "DELETE": "Supprimer",
+    "EMPTY": "Aucun résultat",
+    "PREVIOUS": "Précédent",
+    "NEXT": "Suivant",
+    "CONFIRM_USER": "Supprimer définitivement cet utilisateur ? Cette action est irréversible.",
+    "CONFIRM_ORGANIZATION": "Supprimer définitivement cette organisation ? Seules les organisations vides peuvent être supprimées.",
+    "LOAD_ERROR": "Impossible de charger les données. Réessayez.",
+    "NOT_EMPTY": "L’organisation n’est pas vide ou les données ont changé. Actualisez et réessayez.",
+    "DELETE_ERROR": "Échec de la suppression. Vérifiez vos droits et réessayez.",
+    "CAN_CREATE_AREA": "Peut créer des zones",
+    "UPDATE_ERROR": "Impossible de modifier l’autorisation de création de zones. Veuillez réessayer.",
+    "AREA_CREATION_DISABLED": "Votre organisation ne peut pas créer de zones. Contactez l’administrateur de la plateforme."
+  },
   "MAP_CONTROLS": {
     "EDIT": "Modifier les formes", "DELETE": "Supprimer les formes", "NO_EDIT": "Aucune forme à modifier", "NO_DELETE": "Aucune forme à supprimer",
     "SETTINGS": "Paramètres", "FULLSCREEN": "Plein écran", "EXIT_FULLSCREEN": "Quitter le plein écran",
@@ -291,7 +317,7 @@
     "POSTAL_CODE": "Code postal",
     "BUTTON": "S'inscrire",
     "PREV_BUTTON": "Précédent",
-    "TITLE": "Créer un compte RISE",
+    "TITLE": "Créer un compte",
     "INVITED_USER_SUCCESS": "Vous êtes inscrit avec succès",
     "INVITED_USER_ERROR": "Il y a eu des problèmes avec les informations que vous avez saisies. Veuillez vérifier vos entrées.",
     "CONFIRM_MSG": "Merci d'avoir confirmé votre e-mail ! Votre compte a été vérifié avec succès. Vous pouvez maintenant vous connecter et commencer à explorer.",
@@ -470,10 +496,15 @@
   },
   "FORGET_PASSWORD_REQUEST": {
     "TITLE": "Réinitialiser votre mot de passe",
-    "DESCRIPTION": "Veuillez entrer votre identifiant utilisateur pour procéder à la récupération de votre mot de passe.",
+    "DESCRIPTION": "Saisissez votre identifiant ou l’adresse e-mail associée à votre compte.",
     "USER_ID": "Identifiant utilisateur",
     "CONFIRM": "Confirmer",
-    "SUBMIT_MESSAGE": "Votre demande de récupération de mot de passe a été soumise avec succès. Veuillez vérifier votre e-mail pour les instructions supplémentaires."
+    "SUBMIT_MESSAGE": "Votre demande de récupération de mot de passe a été soumise avec succès. Veuillez vérifier votre e-mail pour les instructions supplémentaires.",
+    "REQUEST_ERROR": "Impossible de demander la réinitialisation. Veuillez réessayer.",
+    "IDENTIFIER": "Identifiant ou e-mail",
+    "IDENTIFIER_REQUIRED": "Saisissez un identifiant ou une adresse e-mail valide.",
+    "ACCOUNT_NOT_FOUND": "Aucun compte ne correspond à cet identifiant ou e-mail.",
+    "USER_ID_NEEDED": "Cette adresse e-mail est associée à plusieurs comptes. Saisissez votre identifiant."
   },
   "PLUGIN_MAP_DESCRIPTIONS": {
     "HIGH_RES_FLOOD": "Carte d'inondation haute résolution basée sur le SAR",

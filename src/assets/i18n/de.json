@@ -1,4 +1,30 @@
 {
+  "ADMIN_DASHBOARD": {
+    "TITLE": "Admin-Dashboard",
+    "USERS": "Benutzer",
+    "ORGANIZATIONS": "Organisationen",
+    "REFRESH": "Aktualisieren",
+    "LOADING": "Wird geladen...",
+    "NAME": "Name",
+    "EMAIL": "E-Mail",
+    "USER_ID": "Benutzer-ID",
+    "ROLE": "Rolle",
+    "ORGANIZATION_ID": "Organisations-ID",
+    "ACTIONS": "Aktionen",
+    "PROTECTED": "In der Datenbank verwaltet",
+    "DELETE": "Löschen",
+    "EMPTY": "Keine Einträge gefunden",
+    "PREVIOUS": "Zurück",
+    "NEXT": "Weiter",
+    "CONFIRM_USER": "Diesen Benutzer endgültig löschen? Dies kann nicht rückgängig gemacht werden.",
+    "CONFIRM_ORGANIZATION": "Diese Organisation endgültig löschen? Nur leere Organisationen können gelöscht werden.",
+    "LOAD_ERROR": "Daten konnten nicht geladen werden. Bitte erneut versuchen.",
+    "NOT_EMPTY": "Die Organisation ist nicht leer oder der Eintrag wurde geändert. Bitte aktualisieren.",
+    "DELETE_ERROR": "Löschen fehlgeschlagen. Prüfen Sie Ihre Berechtigungen.",
+    "CAN_CREATE_AREA": "Darf Gebiete erstellen",
+    "UPDATE_ERROR": "Die Berechtigung konnte nicht aktualisiert werden. Versuchen Sie es erneut.",
+    "AREA_CREATION_DISABLED": "Ihre Organisation darf keine Gebiete erstellen. Kontaktieren Sie den Plattformadministrator."
+  },
   "MAP_CONTROLS": {
     "EDIT": "Formen bearbeiten", "DELETE": "Formen löschen", "NO_EDIT": "Keine Formen zum Bearbeiten", "NO_DELETE": "Keine Formen zum Löschen",
     "SETTINGS": "Einstellungen", "FULLSCREEN": "Vollbild", "EXIT_FULLSCREEN": "Vollbild verlassen",
@@ -215,7 +241,6 @@
     "PER_AREA_AFFECTED_PIXEL": "Percentage of Affected Pixel in Area",
     "ESTIMATED_AREA": "Estimated Area",
     "ESTIMATED_AREA_PIXEL_AFFECTED": "Estimated Area Pixel Affected",
-
     "PER_TOT_AREA_AFFECTED_PIXEL": "Percentage of total Affected Pixel in Area",
     "REFRESH": "Refresh",
     "DOWNLOAD": "Download",
@@ -270,7 +295,7 @@
     "PERSONAL_INFO":"Enter your Personal Information",
     "ORG_INFO": "Enter your Organization's Information",
     "STREET_ADDRESS":"Street Address",
-    "TITLE": "Create a RISE account",
+    "TITLE": "Konto erstellen",
     "STREET_NUMBER": "Street Number",
     "POSTAL_CODE":"Postal Code",
     "BUTTON": "Register",
@@ -558,10 +583,15 @@
   },
   "FORGET_PASSWORD_REQUEST": {
     "TITLE": "Reset Your Password",
-    "DESCRIPTION": "Please enter your User ID to proceed with the password recovery process.",
+    "DESCRIPTION": "Geben Sie Ihre Benutzer-ID oder die E-Mail-Adresse Ihres Kontos ein.",
     "USER_ID": "User Id",
     "CONFIRM": "Confirm",
-    "SUBMIT_MESSAGE": "Your password recovery request has been submitted successfully. Please check your email for further instructions."
+    "SUBMIT_MESSAGE": "Your password recovery request has been submitted successfully. Please check your email for further instructions.",
+    "REQUEST_ERROR": "Das Zurücksetzen konnte nicht angefordert werden. Versuchen Sie es erneut.",
+    "IDENTIFIER": "Benutzer-ID oder E-Mail",
+    "IDENTIFIER_REQUIRED": "Geben Sie eine Benutzer-ID oder eine gültige E-Mail-Adresse ein.",
+    "ACCOUNT_NOT_FOUND": "Kein Konto für diese Benutzer-ID oder E-Mail-Adresse gefunden.",
+    "USER_ID_NEEDED": "Diese E-Mail-Adresse gehört zu mehreren Konten. Geben Sie Ihre Benutzer-ID ein."
   },
   "PLUGIN_NAMES": {
     "PLUGIN_FLOOD": "Floods",

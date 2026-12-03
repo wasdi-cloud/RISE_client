@@ -100,8 +100,9 @@ export class UserService {
       this.APIURL + '/usr/change-expired-password', oRequest
     )
   }
-  forgetPassword(sUserId: string) {
-    const params = new HttpParams().set('userId', sUserId);
+  forgetPassword(sIdentifier: string) {
+    const sValue = sIdentifier.trim();
+    const params = new HttpParams().set(sValue.includes('@') ? 'email' : 'userId', sValue);
     return this.m_oHttp.post<any>(`${this.APIURL}/usr/forget-password`, null, { params });
   }
   confirmForgetPassword(oConfirmVM: ConfirmForgetPasswordViewModel) {

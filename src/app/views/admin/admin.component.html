@@ -1,0 +1,43 @@
+<section class="admin-page">
+  <h1>{{ 'ADMIN_DASHBOARD.TITLE' | translate }}</h1>
+  <div class="admin-actions">
+    <button type="button" [class.selected]="m_sTab === 'users'" [disabled]="m_bLoading || m_bDeleting" (click)="selectTab('users')">{{ 'ADMIN_DASHBOARD.USERS' | translate }}</button>
+    <button type="button" [class.selected]="m_sTab === 'organizations'" [disabled]="m_bLoading || m_bDeleting" (click)="selectTab('organizations')">{{ 'ADMIN_DASHBOARD.ORGANIZATIONS' | translate }}</button>
+    <button type="button" [disabled]="m_bLoading || m_bDeleting" (click)="load()">{{ 'ADMIN_DASHBOARD.REFRESH' | translate }}</button>
+  </div>
+  <p *ngIf="m_bLoading" role="status">{{ 'ADMIN_DASHBOARD.LOADING' | translate }}</p>
+  <p *ngIf="m_sError" role="alert">{{ m_sError | translate }}</p>
+  <div class="table-container" *ngIf="!m_bLoading && !m_sError">
+    <table *ngIf="m_sTab === 'users'">
+      <thead><tr>
+        <th>{{ 'ADMIN_DASHBOARD.NAME' | translate }}</th><th>{{ 'ADMIN_DASHBOARD.EMAIL' | translate }}</th>
+        <th>{{ 'ADMIN_DASHBOARD.USER_ID' | translate }}</th><th>{{ 'ADMIN_DASHBOARD.ROLE' | translate }}</th>
+        <th>{{ 'ADMIN_DASHBOARD.ORGANIZATION_ID' | translate }}</th><th>{{ 'ADMIN_DASHBOARD.ACTIONS' | translate }}</th>
+      </tr></thead>
+      <tbody><tr *ngFor="let user of m_aoUsers">
+        <td>{{ user.name }} {{ user.surname }}</td><td>{{ user.email }}</td><td>{{ user.userId || '-' }}</td>
+        <td>{{ user.role }}</td><td>{{ user.organizationId || '-' }}</td>
+        <td><span *ngIf="user.role === 'RISE_ADMIN'">{{ 'ADMIN_DASHBOARD.PROTECTED' | translate }}</span>
+          <button *ngIf="user.role !== 'RISE_ADMIN'" type="button" class="delete" [disabled]="m_bDeleting" (click)="deleteUser(user)">{{ 'ADMIN_DASHBOARD.DELETE' | translate }}</button></td>
+      </tr></tbody>
+    </table>
+    <table *ngIf="m_sTab === 'organizations'">
+      <thead><tr><th>{{ 'ADMIN_DASHBOARD.NAME' | translate }}</th><th>{{ 'ADMIN_DASHBOARD.ORGANIZATION_ID' | translate }}</th><th>{{ 'ADMIN_DASHBOARD.CAN_CREATE_AREA' | translate }}</th><th>{{ 'ADMIN_DASHBOARD.ACTIONS' | translate }}</th></tr></thead>
+      <tbody><tr *ngFor="let organization of m_aoOrganizations">
+        <td>{{ organization.name }}</td><td>{{ organization.id }}</td>
+        <td><label class="area-creation-toggle">
+          <input #permissionInput type="checkbox" [checked]="organization.canCreateArea === true"
+            [disabled]="m_bLoading || m_bDeleting" (change)="updateAreaCreation(organization, permissionInput)">
+          {{ 'ADMIN_DASHBOARD.CAN_CREATE_AREA' | translate }}
+        </label></td>
+        <td><button type="button" class="delete" [disabled]="m_bDeleting" (click)="deleteOrganization(organization)">{{ 'ADMIN_DASHBOARD.DELETE' | translate }}</button></td>
+      </tr></tbody>
+    </table>
+    <p *ngIf="m_iTotal === 0">{{ 'ADMIN_DASHBOARD.EMPTY' | translate }}</p>
+  </div>
+  <div class="admin-actions" *ngIf="!m_sError">
+    <button type="button" [disabled]="m_bLoading || m_bDeleting || m_iPage === 0" (click)="changePage(-1)">{{ 'ADMIN_DASHBOARD.PREVIOUS' | translate }}</button>
+    <span>{{ m_iPage + 1 | number }} / {{ m_iTotalPages | number }} &middot; {{ m_iTotal | number }} {{ (m_sTab === 'users' ? 'ADMIN_DASHBOARD.USERS' : 'ADMIN_DASHBOARD.ORGANIZATIONS') | translate }}</span>
+    <button type="button" [disabled]="m_bLoading || m_bDeleting || (m_iPage + 1) * 25 >= m_iTotal" (click)="changePage(1)">{{ 'ADMIN_DASHBOARD.NEXT' | translate }}</button>
+  </div>
+</section>

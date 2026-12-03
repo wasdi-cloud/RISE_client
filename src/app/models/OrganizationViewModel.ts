@@ -5,6 +5,7 @@ export class OrganizationViewModel extends RiseViewModel {
    * Default Id
    */
   id?: string;
+  canCreateArea?: boolean;
 
   name: string;
 

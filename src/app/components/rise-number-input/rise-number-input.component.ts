@@ -3,6 +3,13 @@ import {FormsModule} from "@angular/forms";
 import {NgForOf, NgIf} from "@angular/common";
 import {TranslateModule} from "@ngx-translate/core";
 import { ChangeDetectorRef } from '@angular/core';
+import {MatSelectModule} from '@angular/material/select';
+
+interface CountryPrefix {
+  code: string;
+  name: string;
+  country: string;
+}
 
 @Component({
   selector: 'rise-number-input',
@@ -12,6 +19,7 @@ import { ChangeDetectorRef } from '@angular/core';
     NgIf,
     TranslateModule,
     NgForOf,
+    MatSelectModule,
 
   ],
   templateUrl: './rise-number-input.component.html',
@@ -63,88 +71,91 @@ export class RiseNumberInputComponent implements OnInit,OnChanges {
   m_sCountryPrefix: string = '+1';
 
   m_aoCountryPrefixes = [
-    { code: '+93', name: 'Afghanistan' },
-    { code: '+355', name: 'Albania' },
-    { code: '+213', name: 'Algeria' },
-    { code: '+376', name: 'Andorra' },
-    { code: '+244', name: 'Angola' },
-    { code: '+61', name: 'Australia' },
-    { code: '+43', name: 'Austria' },
-    { code: '+32', name: 'Belgium' },
-    { code: '+229', name: 'Benin' },
-    { code: '+267', name: 'Botswana' },
-    { code: '+55', name: 'Brazil' },
-    { code: '+359', name: 'Bulgaria' },
-    { code: '+226', name: 'Burkina Faso' },
-    { code: '+257', name: 'Burundi' },
-    { code: '+237', name: 'Cameroon' },
-    { code: '+1', name: 'Canada' },
-    { code: '+238', name: 'Cape Verde' },
-    { code: '+86', name: 'China' },
-    { code: '+269', name: 'Comoros' },
-    { code: '+242', name: 'Congo (Brazzaville)' },
-    { code: '+243', name: 'Congo (Kinshasa)' },
-    { code: '+420', name: 'Czech Republic' },
-    { code: '+45', name: 'Denmark' },
-    { code: '+253', name: 'Djibouti' },
-    { code: '+20', name: 'Egypt' },
-    { code: '+372', name: 'Estonia' },
-    { code: '+251', name: 'Ethiopia' },
-    { code: '+358', name: 'Finland' },
-    { code: '+33', name: 'FR' },
-    { code: '+39', name: 'Italy' },
-    { code: '+220', name: 'Gambia' },
-    { code: '+49', name: 'GER' },
-    { code: '+233', name: 'Ghana' },
-    { code: '+30', name: 'Greece' },
-    { code: '+224', name: 'Guinea' },
-    { code: '+245', name: 'Guinea-Bissau' },
-    { code: '+36', name: 'Hungary' },
-    { code: '+91', name: 'IND' },
-    { code: '+213', name: 'Algeria' },
-    { code: '+39', name: 'Italy' },
-    { code: '+81', name: 'Japan' },
-    { code: '+254', name: 'Kenya' },
-    { code: '+371', name: 'Latvia' },
-    { code: '+370', name: 'Lithuania' },
-    { code: '+352', name: 'LUX' },
-    { code: '+261', name: 'Madagascar' },
-    { code: '+265', name: 'Malawi' },
-    { code: '+223', name: 'Mali' },
-    { code: '+230', name: 'Mauritius' },
-    { code: '+212', name: 'Morocco' },
-    { code: '+258', name: 'Mozambique' },
-    { code: '+31', name: 'Netherlands' },
-    { code: '+64', name: 'New Zealand' },
-    { code: '+227', name: 'Niger' },
-    { code: '+234', name: 'Nigeria' },
-    { code: '+47', name: 'Norway' },
-    { code: '+48', name: 'Poland' },
-    { code: '+351', name: 'Portugal' },
-    { code: '+7', name: 'Russia' },
-    { code: '+250', name: 'Rwanda' },
-    { code: '+221', name: 'Senegal' },
-    { code: '+381', name: 'Serbia' },
-    { code: '+248', name: 'Seychelles' },
-    { code: '+232', name: 'Sierra Leone' },
-    { code: '+421', name: 'Slovakia' },
-    { code: '+386', name: 'Slovenia' },
-    { code: '+27', name: 'South Africa' },
-    { code: '+82', name: 'South Korea' },
-    { code: '+34', name: 'Spain' },
-    { code: '+249', name: 'Sudan' },
-    { code: '+46', name: 'Sweden' },
-    { code: '+41', name: 'Switzerland' },
-    { code: '+255', name: 'Tanzania' },
-    { code: '+228', name: 'Togo' },
-    { code: '+216', name: 'Tunisia' },
-    { code: '+90', name: 'Turkey' },
-    { code: '+256', name: 'Uganda' },
-    { code: '+44', name: 'UK' },
-    { code: '+1', name: 'US' },
-    { code: '+260', name: 'Zambia' },
-    { code: '+263', name: 'Zimbabwe' }
-  ];
+    { code: '+93', name: 'Afghanistan', country: 'AF' },
+    { code: '+355', name: 'Albania', country: 'AL' },
+    { code: '+213', name: 'Algeria', country: 'DZ' },
+    { code: '+376', name: 'Andorra', country: 'AD' },
+    { code: '+244', name: 'Angola', country: 'AO' },
+    { code: '+61', name: 'Australia', country: 'AU' },
+    { code: '+43', name: 'Austria', country: 'AT' },
+    { code: '+32', name: 'Belgium', country: 'BE' },
+    { code: '+229', name: 'Benin', country: 'BJ' },
+    { code: '+267', name: 'Botswana', country: 'BW' },
+    { code: '+55', name: 'Brazil', country: 'BR' },
+    { code: '+359', name: 'Bulgaria', country: 'BG' },
+    { code: '+226', name: 'Burkina Faso', country: 'BF' },
+    { code: '+257', name: 'Burundi', country: 'BI' },
+    { code: '+237', name: 'Cameroon', country: 'CM' },
+    { code: '+1', name: 'Canada', country: 'CA' },
+    { code: '+238', name: 'Cape Verde', country: 'CV' },
+    { code: '+86', name: 'China', country: 'CN' },
+    { code: '+269', name: 'Comoros', country: 'KM' },
+    { code: '+242', name: 'Congo (Brazzaville)', country: 'CG' },
+    { code: '+243', name: 'Congo (Kinshasa)', country: 'CD' },
+    { code: '+420', name: 'Czech Republic', country: 'CZ' },
+    { code: '+45', name: 'Denmark', country: 'DK' },
+    { code: '+253', name: 'Djibouti', country: 'DJ' },
+    { code: '+20', name: 'Egypt', country: 'EG' },
+    { code: '+372', name: 'Estonia', country: 'EE' },
+    { code: '+251', name: 'Ethiopia', country: 'ET' },
+    { code: '+358', name: 'Finland', country: 'FI' },
+    { code: '+33', name: 'France', country: 'FR' },
+    { code: '+39', name: 'Italy', country: 'IT' },
+    { code: '+220', name: 'Gambia', country: 'GM' },
+    { code: '+49', name: 'Germany', country: 'DE' },
+    { code: '+233', name: 'Ghana', country: 'GH' },
+    { code: '+30', name: 'Greece', country: 'GR' },
+    { code: '+224', name: 'Guinea', country: 'GN' },
+    { code: '+245', name: 'Guinea-Bissau', country: 'GW' },
+    { code: '+36', name: 'Hungary', country: 'HU' },
+    { code: '+91', name: 'India', country: 'IN' },
+    { code: '+81', name: 'Japan', country: 'JP' },
+    { code: '+254', name: 'Kenya', country: 'KE' },
+    { code: '+371', name: 'Latvia', country: 'LV' },
+    { code: '+370', name: 'Lithuania', country: 'LT' },
+    { code: '+352', name: 'Luxembourg', country: 'LU' },
+    { code: '+261', name: 'Madagascar', country: 'MG' },
+    { code: '+265', name: 'Malawi', country: 'MW' },
+    { code: '+223', name: 'Mali', country: 'ML' },
+    { code: '+230', name: 'Mauritius', country: 'MU' },
+    { code: '+212', name: 'Morocco', country: 'MA' },
+    { code: '+258', name: 'Mozambique', country: 'MZ' },
+    { code: '+31', name: 'Netherlands', country: 'NL' },
+    { code: '+64', name: 'New Zealand', country: 'NZ' },
+    { code: '+227', name: 'Niger', country: 'NE' },
+    { code: '+234', name: 'Nigeria', country: 'NG' },
+    { code: '+47', name: 'Norway', country: 'NO' },
+    { code: '+48', name: 'Poland', country: 'PL' },
+    { code: '+351', name: 'Portugal', country: 'PT' },
+    { code: '+7', name: 'Russia', country: 'RU' },
+    { code: '+250', name: 'Rwanda', country: 'RW' },
+    { code: '+221', name: 'Senegal', country: 'SN' },
+    { code: '+381', name: 'Serbia', country: 'RS' },
+    { code: '+248', name: 'Seychelles', country: 'SC' },
+    { code: '+232', name: 'Sierra Leone', country: 'SL' },
+    { code: '+421', name: 'Slovakia', country: 'SK' },
+    { code: '+386', name: 'Slovenia', country: 'SI' },
+    { code: '+27', name: 'South Africa', country: 'ZA' },
+    { code: '+82', name: 'South Korea', country: 'KR' },
+    { code: '+34', name: 'Spain', country: 'ES' },
+    { code: '+249', name: 'Sudan', country: 'SD' },
+    { code: '+46', name: 'Sweden', country: 'SE' },
+    { code: '+41', name: 'Switzerland', country: 'CH' },
+    { code: '+255', name: 'Tanzania', country: 'TZ' },
+    { code: '+228', name: 'Togo', country: 'TG' },
+    { code: '+216', name: 'Tunisia', country: 'TN' },
+    { code: '+90', name: 'Turkey', country: 'TR' },
+    { code: '+256', name: 'Uganda', country: 'UG' },
+    { code: '+44', name: 'United Kingdom', country: 'GB' },
+    { code: '+1', name: 'United States', country: 'US' },
+    { code: '+260', name: 'Zambia', country: 'ZM' },
+    { code: '+263', name: 'Zimbabwe', country: 'ZW' }
+  ].map(prefix => ({
+    ...prefix,
+    flag: String.fromCodePoint(...Array.from(prefix.country, letter => 127397 + letter.charCodeAt(0))),
+  }));
+
+  m_oSelectedPrefix = this.m_aoCountryPrefixes.find(prefix => prefix.code === this.m_sCountryPrefix);
 
   ngOnInit(): void {
     this.syncPhoneValues();
@@ -160,6 +171,9 @@ export class RiseNumberInputComponent implements OnInit,OnChanges {
     if (this.m_sPhonePrefix) {
       this.m_sCountryPrefix = this.m_sPhonePrefix;
     }
+    if (this.m_oSelectedPrefix?.code !== this.m_sCountryPrefix) {
+      this.m_oSelectedPrefix = this.m_aoCountryPrefixes.find(prefix => prefix.code === this.m_sCountryPrefix);
+    }
     if (this.m_sPhoneNumber) {
       this.m_sPhoneInput = this.m_sPhoneNumber;
     }
@@ -172,6 +186,10 @@ export class RiseNumberInputComponent implements OnInit,OnChanges {
     this.m_sPhoneNumberChange.emit(this.m_sPhoneInput.trim());
   }
 
+  onPrefixChange(oPrefix: CountryPrefix): void {
+    this.m_sCountryPrefix = oPrefix.code;
+    this.onInputChange();
+  }
 
   onNumberKeyPress(event: KeyboardEvent): void {
     const charCode = event.key;

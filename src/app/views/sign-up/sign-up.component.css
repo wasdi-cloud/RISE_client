@@ -32,3 +32,38 @@ p {
 p > a {
   color: var(--rise-text-bright);
 }
+
+.pg-3 h2 {
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+
+.organization-fields {
+  display: grid;
+  gap: 16px;
+}
+
+.organization-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.organization-fields > *,
+.organization-field-row > * {
+  min-width: 0;
+}
+
+@media (max-width: 576px) {
+  div.login-container.pg-3 {
+    position: relative;
+    left: auto;
+    width: calc(100% - 32px);
+    margin: 24px auto;
+  }
+
+  .organization-field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

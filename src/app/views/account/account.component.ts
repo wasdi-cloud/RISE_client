@@ -69,10 +69,9 @@ export class AccountComponent implements OnInit, OnDestroy {
             (button.route !== 'subscriptions' || this.m_oConstantService.getConfig().activateSubscriptions)
           );
         },
-        error: () => {
-          this.m_aoAccountButtons = AccountBtns.filter(button =>
-            button.route !== 'subscriptions' || this.m_oConstantService.getConfig().activateSubscriptions
-          );
+        error: (oError) => {
+          console.error('Unable to load account navigation permissions', oError);
+          this.m_aoAccountButtons = [];
         }
       })
     } else {

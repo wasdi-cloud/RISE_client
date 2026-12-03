@@ -1,4 +1,30 @@
 {
+  "ADMIN_DASHBOARD": {
+    "TITLE": "管理者ダッシュボード",
+    "USERS": "ユーザー",
+    "ORGANIZATIONS": "組織",
+    "REFRESH": "更新",
+    "LOADING": "読み込み中...",
+    "NAME": "名前",
+    "EMAIL": "メール",
+    "USER_ID": "ユーザーID",
+    "ROLE": "役割",
+    "ORGANIZATION_ID": "組織ID",
+    "ACTIONS": "操作",
+    "PROTECTED": "データベースで管理",
+    "DELETE": "削除",
+    "EMPTY": "データがありません",
+    "PREVIOUS": "前へ",
+    "NEXT": "次へ",
+    "CONFIRM_USER": "このユーザーを完全に削除しますか？この操作は取り消せません。",
+    "CONFIRM_ORGANIZATION": "この組織を完全に削除しますか？空の組織のみ削除できます。",
+    "LOAD_ERROR": "データを読み込めませんでした。再試行してください。",
+    "NOT_EMPTY": "組織が空ではないか、データが変更されました。更新して再試行してください。",
+    "DELETE_ERROR": "削除に失敗しました。権限を確認して再試行してください。",
+    "CAN_CREATE_AREA": "エリア作成を許可",
+    "UPDATE_ERROR": "エリア作成権限を更新できませんでした。もう一度お試しください。",
+    "AREA_CREATION_DISABLED": "所属組織にはエリア作成が許可されていません。プラットフォーム管理者にお問い合わせください。"
+  },
   "MAP_CONTROLS": {
     "EDIT": "図形を編集", "DELETE": "図形を削除", "NO_EDIT": "編集する図形がありません", "NO_DELETE": "削除する図形がありません",
     "SETTINGS": "設定", "FULLSCREEN": "全画面表示", "EXIT_FULLSCREEN": "全画面表示を終了",
@@ -214,7 +240,6 @@
     "PER_AREA_AFFECTED_PIXEL": "Percentage of Affected Pixel in Area",
     "ESTIMATED_AREA": "Estimated Area",
     "ESTIMATED_AREA_PIXEL_AFFECTED": "Estimated Area Pixel Affected",
-
     "PER_TOT_AREA_AFFECTED_PIXEL": "Percentage of total Affected Pixel in Area",
     "REFRESH": "Refresh",
     "DOWNLOAD": "Download",
@@ -269,7 +294,7 @@
     "PERSONAL_INFO":"Enter your Personal Information",
     "ORG_INFO": "Enter your Organization's Information",
     "STREET_ADDRESS":"Street Address",
-    "TITLE": "Create a RISE account",
+    "TITLE": "アカウントを作成",
     "STREET_NUMBER": "Street Number",
     "POSTAL_CODE":"Postal Code",
     "BUTTON": "Register",
@@ -557,10 +582,15 @@
   },
   "FORGET_PASSWORD_REQUEST": {
     "TITLE": "Reset Your Password",
-    "DESCRIPTION": "Please enter your User ID to proceed with the password recovery process.",
+    "DESCRIPTION": "ユーザーIDまたはアカウントに登録したメールアドレスを入力してください。",
     "USER_ID": "User Id",
     "CONFIRM": "Confirm",
-    "SUBMIT_MESSAGE": "Your password recovery request has been submitted successfully. Please check your email for further instructions."
+    "SUBMIT_MESSAGE": "Your password recovery request has been submitted successfully. Please check your email for further instructions.",
+    "REQUEST_ERROR": "パスワードのリセットを要求できませんでした。もう一度お試しください。",
+    "IDENTIFIER": "ユーザーIDまたはメールアドレス",
+    "IDENTIFIER_REQUIRED": "ユーザーIDまたは有効なメールアドレスを入力してください。",
+    "ACCOUNT_NOT_FOUND": "このユーザーIDまたはメールアドレスのアカウントが見つかりません。",
+    "USER_ID_NEEDED": "このメールアドレスには複数のアカウントがあります。ユーザーIDを入力してください。"
   },
   "PLUGIN_NAMES": {
     "PLUGIN_FLOOD": "Floods",

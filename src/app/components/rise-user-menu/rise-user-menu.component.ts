@@ -96,6 +96,10 @@ export class RiseUserMenuComponent implements OnInit {
     }
     this.m_bShowLanguageDropdown = false; // Close language submenu on other clicks
     switch (sName) {
+      case 'admin':
+        this.m_oRouter.navigateByUrl('account/admin');
+        this.m_bShowDropdown = false;
+        break;
       case 'subscriptions':
         // let oNavExtra: NavigationExtras = {
         //   state: { m_sActiveOutlet: sName },
@@ -167,6 +171,12 @@ export class RiseUserMenuComponent implements OnInit {
       }
       if (!this.m_oConstantsService.getConfig().activateSubscriptions) {
         this.m_aoMenuItems = this.m_aoMenuItems.filter(oItem => oItem.name !== 'subscriptions');
+      }
+      if (sRole === UserRole.RISE_ADMIN) {
+        this.m_aoMenuItems = [
+          {name: 'admin', icon: 'admin_panel_settings', translation: 'ADMIN_DASHBOARD.TITLE'},
+          ...this.m_aoMenuItems,
+        ];
       }
     };
 

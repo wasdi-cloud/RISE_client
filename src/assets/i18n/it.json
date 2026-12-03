@@ -1,4 +1,30 @@
 {
+  "ADMIN_DASHBOARD": {
+    "TITLE": "Dashboard amministratore",
+    "USERS": "Utenti",
+    "ORGANIZATIONS": "Organizzazioni",
+    "REFRESH": "Aggiorna",
+    "LOADING": "Caricamento...",
+    "NAME": "Nome",
+    "EMAIL": "E-mail",
+    "USER_ID": "ID utente",
+    "ROLE": "Ruolo",
+    "ORGANIZATION_ID": "ID organizzazione",
+    "ACTIONS": "Azioni",
+    "PROTECTED": "Gestito nel database",
+    "DELETE": "Elimina",
+    "EMPTY": "Nessun risultato",
+    "PREVIOUS": "Precedente",
+    "NEXT": "Successivo",
+    "CONFIRM_USER": "Eliminare definitivamente questo utente? L’operazione è irreversibile.",
+    "CONFIRM_ORGANIZATION": "Eliminare definitivamente questa organizzazione? Si possono eliminare solo organizzazioni vuote.",
+    "LOAD_ERROR": "Impossibile caricare i dati. Riprovare.",
+    "NOT_EMPTY": "L’organizzazione non è vuota o i dati sono cambiati. Aggiornare e riprovare.",
+    "DELETE_ERROR": "Eliminazione non riuscita. Verificare i permessi e riprovare.",
+    "CAN_CREATE_AREA": "Può creare aree",
+    "UPDATE_ERROR": "Impossibile aggiornare il permesso di creazione delle aree. Riprova.",
+    "AREA_CREATION_DISABLED": "La tua organizzazione non può creare aree. Contatta l’amministratore della piattaforma."
+  },
   "MAP_CONTROLS": {
     "EDIT": "Modifica forme", "DELETE": "Elimina forme", "NO_EDIT": "Nessuna forma da modificare", "NO_DELETE": "Nessuna forma da eliminare",
     "SETTINGS": "Impostazioni", "FULLSCREEN": "Schermo intero", "EXIT_FULLSCREEN": "Esci da schermo intero",
@@ -211,7 +237,6 @@
 		"WORK_IN_PROGRESS": "In Rise, ci piace lavorare con immagine satellitari fresche. Stiamo lavorando sulla tua nuova area, passa a trovarci più tardi per favore!",
 		"WORK_IN_PROGRESS_TITLE": "Lavori in Corso"
 	},
-
   "LAYER_ITEM": {
     "OPACITY": "Opacità",
     "REMOVE_LAYER": "Rimuovi livello",
@@ -293,7 +318,7 @@
     "POSTAL_CODE": "Codice postale",
     "BUTTON": "Registrati",
     "PREV_BUTTON": "Precedente",
-    "TITLE": "Crea un account RISE",
+    "TITLE": "Crea un account",
     "INVITED_USER_SUCCESS": "Registrazione avvenuta con successo",
     "INVITED_USER_ERROR": "Si sono verificati alcuni problemi con le informazioni inserite. Si prega di rivedere i dati.",
     "CONFIRM_MSG": "Grazie per aver confermato la tua email! Il tuo account è stato verificato con successo. Ora puoi accedere e iniziare a esplorare.",
@@ -518,10 +543,15 @@
   },
   "FORGET_PASSWORD_REQUEST": {
     "TITLE": "Reimposta la tua password",
-    "DESCRIPTION": "Inserisci il tuo ID utente per procedere con il processo di recupero della password.",
+    "DESCRIPTION": "Inserisci il tuo ID utente o l’indirizzo email associato al tuo account.",
     "USER_ID": "ID utente",
     "CONFIRM": "Conferma",
-    "SUBMIT_MESSAGE": "La tua richiesta di recupero password è stata inviata con successo. Controlla la tua email per ulteriori istruzioni."
+    "SUBMIT_MESSAGE": "La tua richiesta di recupero password è stata inviata con successo. Controlla la tua email per ulteriori istruzioni.",
+    "REQUEST_ERROR": "Impossibile richiedere il ripristino. Riprova.",
+    "IDENTIFIER": "ID utente o email",
+    "IDENTIFIER_REQUIRED": "Inserisci un ID utente o un indirizzo email valido.",
+    "ACCOUNT_NOT_FOUND": "Nessun account trovato per questo ID utente o email.",
+    "USER_ID_NEEDED": "Questa email è associata a più account. Inserisci il tuo ID utente."
   },
   "PLUGIN_MAP_DESCRIPTIONS": {
     "HIGH_RES_FLOOD": "Mappa di Inondazione ad Alta Risoluzione",

@@ -1,17 +1,28 @@
 <label *ngIf="m_bHasTitle" class="form-label" for="{{ m_sName }}"
 >{{ m_sLocalizationKey | translate }}
 </label>
-<div class="input-group" *ngIf="m_sType === 'phone'; else numberInput">
-  <select
-    class="form-select rise-select"
-    [(ngModel)]="m_sCountryPrefix"
-    (change)="onInputChange()"
-    style="width: 30%; max-width: 120px;"
+<div class="input-group phone-input-group" *ngIf="m_sType === 'phone'; else numberInput">
+  <mat-select
+    class="phone-prefix-select"
+    [(value)]="m_oSelectedPrefix"
+    (selectionChange)="onPrefixChange($event.value)"
+    [disabled]="m_bReadonly"
+    [aria-label]="'ORGANIZATION.COUNTRY' | translate"
+    [title]="m_oSelectedPrefix ? m_oSelectedPrefix.name + ' (' + m_sCountryPrefix + ')' : m_sCountryPrefix"
+    [placeholder]="m_sCountryPrefix"
+    panelWidth="280px"
   >
-    <option *ngFor="let prefix of m_aoCountryPrefixes" [value]="prefix.code">
-      {{ prefix.name }} ({{ prefix.code }})
-    </option>
-  </select>
+    <mat-select-trigger>
+      <span class="phone-prefix-value" dir="ltr">
+        <span aria-hidden="true">{{ m_oSelectedPrefix?.flag }}</span>
+        <span>{{ m_sCountryPrefix }}</span>
+      </span>
+    </mat-select-trigger>
+    <mat-option *ngFor="let prefix of m_aoCountryPrefixes" [value]="prefix">
+      <span aria-hidden="true">{{ prefix.flag }}</span>
+      {{ prefix.name }} (<bdi>{{ prefix.code }}</bdi>)
+    </mat-option>
+  </mat-select>
 
   <input
     class="form-control"
@@ -24,7 +35,6 @@
     (paste)="onNumberPaste($event)"
     [placeholder]="!m_bHasTitle ? (m_sLocalizationKey | translate) : ''"
     [required]="m_bRequired"
-    style="width: 70%;"
   />
 </div>
 

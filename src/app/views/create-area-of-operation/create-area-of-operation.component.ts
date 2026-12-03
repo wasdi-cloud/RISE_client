@@ -332,7 +332,9 @@ export class CreateAreaOfOperationComponent implements OnInit, AfterViewInit,OnD
           this.exitCreatingAreaOfOperation();
         }, error: (oError) => {
           // Here handle no valid subscription
-          if (bSubscriptionsActive && oError.error?.errorStringCodes?.[0] === 'ERROR_API_NO_VALID_SUBSCRIPTION') {
+          if (oError.error?.errorStringCodes?.[0] === 'ERROR_API_ORG_AREA_CREATION_DISABLED') {
+            this.m_oNotificationService.openInfoDialog(this.m_oTranslate.instant('ADMIN_DASHBOARD.AREA_CREATION_DISABLED'), 'danger');
+          } else if (bSubscriptionsActive && oError.error?.errorStringCodes?.[0] === 'ERROR_API_NO_VALID_SUBSCRIPTION') {
             //open dialog to invite user to buy new subscription
             this.inviteUserToBuyNewSubscription();
           } else {

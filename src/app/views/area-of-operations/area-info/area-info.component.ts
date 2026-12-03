@@ -103,6 +103,7 @@ export class AreaInfoComponent implements OnInit,OnDestroy {
   m_bSubscriptionCheckLoading: boolean = false;
   m_bHasValidSubscription: boolean = true;
   m_bRequiresFastCheckout: boolean = false;
+  m_bAreaCreationDenied = false;
   m_sFastCheckoutError: string = '';
   m_iFastCheckoutPrice: number = 0;
   m_oFastCheckoutInput: SubscriptionViewModel = {} as SubscriptionViewModel;
@@ -224,11 +225,17 @@ export class AreaInfoComponent implements OnInit,OnDestroy {
           });
         }
       },
-      error: () => {
+      error: (oError) => {
         this.m_bSubscriptionCheckLoading = false;
         this.m_bHasValidSubscription = false;
         this.m_oSelectedAvailableSubscription = null;
         this.m_oArea.subscriptionId = '';
+        if (oError.error?.errorStringCodes?.[0] === 'ERROR_API_ORG_AREA_CREATION_DISABLED') {
+          this.m_bAreaCreationDenied = true;
+          this.m_bRequiresFastCheckout = false;
+          this.m_oNotificationService.openInfoDialog(this.m_oTranslate.instant('ADMIN_DASHBOARD.AREA_CREATION_DISABLED'), 'danger');
+          return;
+        }
         if (!this.m_oConstantsService.getConfig().activateSubscriptions) {
           this.m_oNotificationService.openInfoDialog(this.m_oTranslate.instant('AREA_OF_OPERATIONS.ERROR_SAVE'), 'danger');
           return;
@@ -642,6 +649,7 @@ export class AreaInfoComponent implements OnInit,OnDestroy {
     );
 
     if (this.m_bIsNewAreaCreation) {
+      if (this.m_bAreaCreationDenied) return;
       if (this.m_bSubscriptionCheckLoading) {
         return;
       }
@@ -676,7 +684,13 @@ export class AreaInfoComponent implements OnInit,OnDestroy {
           this.m_oDialogRef.close(true);
         },
         error: (oError) => {
-          if (this.m_oConstantsService.getConfig().activateSubscriptions &&
+          if (oError.error?.errorStringCodes?.[0] === 'ERROR_API_ORG_AREA_CREATION_DISABLED') {
+            this.m_bAreaCreationDenied = true;
+            this.m_bHasValidSubscription = false;
+            this.m_bRequiresFastCheckout = false;
+            this.m_bShowFastCheckout = false;
+            this.m_oNotificationService.openInfoDialog(this.m_oTranslate.instant('ADMIN_DASHBOARD.AREA_CREATION_DISABLED'), 'danger');
+          } else if (this.m_oConstantsService.getConfig().activateSubscriptions &&
               oError.error?.errorStringCodes?.[0] === 'ERROR_API_NO_VALID_SUBSCRIPTION') {
             this.m_bHasValidSubscription = false;
             this.m_bRequiresFastCheckout = true;

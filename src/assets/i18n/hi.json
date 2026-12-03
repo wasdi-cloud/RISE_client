@@ -1,4 +1,30 @@
 {
+  "ADMIN_DASHBOARD": {
+    "TITLE": "एडमिन डैशबोर्ड",
+    "USERS": "उपयोगकर्ता",
+    "ORGANIZATIONS": "संगठन",
+    "REFRESH": "रीफ़्रेश",
+    "LOADING": "लोड हो रहा है...",
+    "NAME": "नाम",
+    "EMAIL": "ईमेल",
+    "USER_ID": "उपयोगकर्ता आईडी",
+    "ROLE": "भूमिका",
+    "ORGANIZATION_ID": "संगठन आईडी",
+    "ACTIONS": "कार्रवाइयाँ",
+    "PROTECTED": "डेटाबेस द्वारा प्रबंधित",
+    "DELETE": "हटाएँ",
+    "EMPTY": "कोई रिकॉर्ड नहीं मिला",
+    "PREVIOUS": "पिछला",
+    "NEXT": "अगला",
+    "CONFIRM_USER": "इस उपयोगकर्ता को स्थायी रूप से हटाएँ? इसे पूर्ववत नहीं किया जा सकता।",
+    "CONFIRM_ORGANIZATION": "इस संगठन को स्थायी रूप से हटाएँ? केवल खाली संगठन हटाए जा सकते हैं।",
+    "LOAD_ERROR": "रिकॉर्ड लोड नहीं हो सके। फिर से प्रयास करें।",
+    "NOT_EMPTY": "संगठन खाली नहीं है या रिकॉर्ड बदल गया है। रीफ़्रेश करके फिर प्रयास करें।",
+    "DELETE_ERROR": "हटाना विफल रहा। अपनी अनुमतियाँ जाँचें और फिर प्रयास करें।",
+    "CAN_CREATE_AREA": "क्षेत्र बना सकता है",
+    "UPDATE_ERROR": "क्षेत्र बनाने की अनुमति अपडेट नहीं हो सकी। फिर से प्रयास करें।",
+    "AREA_CREATION_DISABLED": "आपके संगठन को क्षेत्र बनाने की अनुमति नहीं है। प्लेटफ़ॉर्म प्रशासक से संपर्क करें।"
+  },
   "MAP_CONTROLS": {
     "EDIT": "आकृतियाँ संपादित करें", "DELETE": "आकृतियाँ हटाएँ", "NO_EDIT": "संपादन के लिए कोई आकृति नहीं है", "NO_DELETE": "हटाने के लिए कोई आकृति नहीं है",
     "SETTINGS": "सेटिंग्स", "FULLSCREEN": "पूर्ण स्क्रीन", "EXIT_FULLSCREEN": "पूर्ण स्क्रीन से बाहर निकलें",
@@ -214,7 +240,6 @@
     "PER_AREA_AFFECTED_PIXEL": "Percentage of Affected Pixel in Area",
     "ESTIMATED_AREA": "Estimated Area",
     "ESTIMATED_AREA_PIXEL_AFFECTED": "Estimated Area Pixel Affected",
-
     "PER_TOT_AREA_AFFECTED_PIXEL": "Percentage of total Affected Pixel in Area",
     "REFRESH": "Refresh",
     "DOWNLOAD": "Download",
@@ -269,7 +294,7 @@
     "PERSONAL_INFO":"Enter your Personal Information",
     "ORG_INFO": "Enter your Organization's Information",
     "STREET_ADDRESS":"Street Address",
-    "TITLE": "Create a RISE account",
+    "TITLE": "खाता बनाएं",
     "STREET_NUMBER": "Street Number",
     "POSTAL_CODE":"Postal Code",
     "BUTTON": "Register",
@@ -557,10 +582,15 @@
   },
   "FORGET_PASSWORD_REQUEST": {
     "TITLE": "Reset Your Password",
-    "DESCRIPTION": "Please enter your User ID to proceed with the password recovery process.",
+    "DESCRIPTION": "अपना यूज़र आईडी या खाते से जुड़ा ईमेल पता दर्ज करें।",
     "USER_ID": "User Id",
     "CONFIRM": "Confirm",
-    "SUBMIT_MESSAGE": "Your password recovery request has been submitted successfully. Please check your email for further instructions."
+    "SUBMIT_MESSAGE": "Your password recovery request has been submitted successfully. Please check your email for further instructions.",
+    "REQUEST_ERROR": "पासवर्ड रीसेट का अनुरोध नहीं हो सका। फिर से प्रयास करें।",
+    "IDENTIFIER": "यूज़र आईडी या ईमेल",
+    "IDENTIFIER_REQUIRED": "यूज़र आईडी या मान्य ईमेल पता दर्ज करें।",
+    "ACCOUNT_NOT_FOUND": "इस यूज़र आईडी या ईमेल का कोई खाता नहीं मिला।",
+    "USER_ID_NEEDED": "यह ईमेल कई खातों से जुड़ा है। अपना यूज़र आईडी दर्ज करें।"
   },
   "PLUGIN_NAMES": {
     "PLUGIN_FLOOD": "Floods",

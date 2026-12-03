@@ -67,6 +67,24 @@ describe('Area creation subscription configuration', () => {
     oConstants.setUser({organizationId: 'org', config: {activateSubscriptions: bActive}});
   }
 
+  for (const active of [true, false]) {
+    it(`blocks organisation-denied creation without checkout when subscriptions are ${active}`, () => {
+      setSubscriptions(active);
+      oArea.canUserAddArea.and.returnValue(throwError(() => ({
+        status: 403, error: {errorStringCodes: ['ERROR_API_ORG_AREA_CREATION_DISABLED']},
+      })));
+      const fixture = TestBed.createComponent(AreaInfoComponent);
+      fixture.detectChanges();
+      fixture.componentInstance.m_oArea.name = 'Blocked area';
+      fixture.componentInstance.saveAreaOfOperation();
+      expect(oArea.addArea).not.toHaveBeenCalled();
+      expect(oSubscriptions.getSubscriptionsAvailable).not.toHaveBeenCalled();
+      expect(fixture.componentInstance.m_bShowFastCheckout).toBeFalse();
+      expect(oNotifications.openInfoDialog).toHaveBeenCalledWith('ADMIN_DASHBOARD.AREA_CREATION_DISABLED', 'danger');
+      fixture.destroy();
+    });
+  }
+
   it('creates an area without selecting or buying a subscription when disabled', () => {
     setSubscriptions(false);
     const oFixture = TestBed.createComponent(AreaInfoComponent);

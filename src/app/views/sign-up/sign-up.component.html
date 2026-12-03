@@ -143,8 +143,8 @@
       class="login-container pg-3 d-flex flex-column gap-3"
     >
       <h2 class="space-mono-regular">{{'REGISTER.ORG_INFO' | translate}}</h2>
-      <div class="d-flex flex-column">
-        <div class="d-flex flex-column gap-2">
+      <div class="organization-fields">
+        <div class="organization-fields">
           <rise-text-input
             [m_sLocalizationKey]="'REGISTER.ORG_NAME'"
             [m_bIsValid]="m_bOrgIsValid"
@@ -159,15 +159,14 @@
             (m_oSelectionChange)="handleSelection($event)"
           ></rise-dropdown>
         </div>
-        <div class="org-address-info my-2">
+        <div class="org-address-info organization-fields">
           <rise-text-input
             [m_sLocalizationKey]="'REGISTER.STREET_ADDRESS'"
             [m_bIsValid]="m_bOrgIsValid"
             [(m_sInputText)]="m_oOrgInfoInput.street"
           ></rise-text-input>
-          <div class="d-flex flex-row gap-2">
+          <div class="organization-field-row">
             <rise-dropdown
-              class="col-6"
               [m_sLabel]="'ORGANIZATION.COUNTRY'"
               [m_bHasSearch]="true"
               [m_aoSelectedItems]="m_oOrgCountry"
@@ -178,21 +177,18 @@
             >
             </rise-dropdown>
             <rise-text-input
-              class="col-6"
               [m_sLocalizationKey]="'REGISTER.CITY'"
               [m_bIsValid]="m_bOrgIsValid"
               [(m_sInputText)]="m_oOrgInfoInput.city"
             ></rise-text-input>
           </div>
-          <div class="d-flex flex-row gap-1">
+          <div class="organization-field-row">
             <rise-text-input
-              class="col-6"
               [m_sLocalizationKey]="'REGISTER.STREET_NUMBER'"
               [m_bIsValid]="m_bOrgIsValid"
               [(m_sInputText)]="m_oOrgInfoInput.number"
             ></rise-text-input>
             <rise-text-input
-              class="col-6"
               [m_sLocalizationKey]="'REGISTER.POSTAL_CODE'"
               [m_bIsValid]="m_bOrgIsValid"
               [(m_sInputText)]="m_oOrgInfoInput.postalCode"
@@ -200,7 +196,6 @@
           </div>
 
           <rise-number-input
-            class="col-6"
             [m_sLocalizationKey]="'REGISTER.MOBILE'"
             [m_bHasTitle]="false"
             [(m_sPhonePrefix)]="m_oOrgInfoInput.internationalPrefix"

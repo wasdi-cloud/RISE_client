@@ -2,6 +2,7 @@ div.dropdown {
   position: relative;
 }
 div.user-icon {
+  position: relative;
   height: 36px;
   width: 36px;
   background-color: var(--rise-teal);
@@ -65,7 +66,9 @@ li > span.material-symbols-outlined {
   text-align: start;
   align-self: start;
 }
-.notification-dot {
+.notification-dot,
+.notification-dot-static {
+  box-sizing: border-box;
   position: absolute;
   top: 4px;
   right: 4px;
@@ -74,18 +77,14 @@ li > span.material-symbols-outlined {
   background-color: #ff4d4d;
   border-radius: 50%;
   border: 2px solid white;
+}
+
+.notification-dot {
   animation: blink 2s infinite;
 }
 
 .notification-dot-static {
-  width: 10px;
-  height: 10px;
   background-color: red;
-  border-radius: 50%;
-  position: absolute;
-  top: 0;
-  right: 0;
-  /* No animation for static style */
 }
 
 @keyframes blink {

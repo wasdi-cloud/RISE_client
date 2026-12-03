@@ -1,0 +1,12 @@
+:host { display: block; color: var(--rise-text-bright); }
+.admin-page { padding-bottom: 32px; }
+.admin-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+.table-container { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; border-bottom: 1px solid var(--rise-border-default); text-align: start; overflow-wrap: anywhere; }
+button { padding: 8px 14px; border: 1px solid var(--rise-border-default); border-radius: 6px; background: var(--rise-widget-surface, var(--rise-teal-600)); color: var(--rise-text-bright); cursor: pointer; }
+button.selected { border-color: var(--rise-gold); }
+button.delete { background: #992500; color: #ffffff; }
+button:disabled { opacity: 0.5; cursor: default; }
+[role="alert"] { color: var(--rise-text-bright); }
+.area-creation-toggle { display: inline-flex; align-items: center; gap: 8px; }

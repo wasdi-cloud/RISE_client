@@ -1,4 +1,30 @@
 {
+  "ADMIN_DASHBOARD": {
+    "TITLE": "Panel de administrador",
+    "USERS": "Usuarios",
+    "ORGANIZATIONS": "Organizaciones",
+    "REFRESH": "Actualizar",
+    "LOADING": "Cargando...",
+    "NAME": "Nombre",
+    "EMAIL": "Correo electrónico",
+    "USER_ID": "ID de usuario",
+    "ROLE": "Rol",
+    "ORGANIZATION_ID": "ID de organización",
+    "ACTIONS": "Acciones",
+    "PROTECTED": "Gestionado en la base de datos",
+    "DELETE": "Eliminar",
+    "EMPTY": "No hay resultados",
+    "PREVIOUS": "Anterior",
+    "NEXT": "Siguiente",
+    "CONFIRM_USER": "¿Eliminar permanentemente este usuario? Esta acción es irreversible.",
+    "CONFIRM_ORGANIZATION": "¿Eliminar permanentemente esta organización? Solo se pueden eliminar organizaciones vacías.",
+    "LOAD_ERROR": "No se pudieron cargar los datos. Inténtelo de nuevo.",
+    "NOT_EMPTY": "La organización no está vacía o los datos han cambiado. Actualice e inténtelo de nuevo.",
+    "DELETE_ERROR": "No se pudo eliminar. Compruebe sus permisos e inténtelo de nuevo.",
+    "CAN_CREATE_AREA": "Puede crear áreas",
+    "UPDATE_ERROR": "No se pudo actualizar el permiso de creación de áreas. Inténtelo de nuevo.",
+    "AREA_CREATION_DISABLED": "Su organización no tiene permiso para crear áreas. Contacte con el administrador de la plataforma."
+  },
   "MAP_CONTROLS": {
     "EDIT": "Editar formas", "DELETE": "Eliminar formas", "NO_EDIT": "No hay formas para editar", "NO_DELETE": "No hay formas para eliminar",
     "SETTINGS": "Configuración", "FULLSCREEN": "Pantalla completa", "EXIT_FULLSCREEN": "Salir de pantalla completa",
@@ -73,7 +99,6 @@
     "PEAK_DATE": "Fecha pico",
     "END_DATE": "Fecha de finalización"
   },
-
 
 "AREA_OF_OPERATIONS": {
     "NEW_AREA": "Nueva área",
@@ -246,7 +271,7 @@
     "POSTAL_CODE": "Código postal",
     "BUTTON": "Registrarse",
     "PREV_BUTTON": "Anterior",
-    "TITLE": "Crear una cuenta RISE",
+    "TITLE": "Crear una cuenta",
     "INVITED_USER_SUCCESS": "Te has registrado exitosamente",
     "INVITED_USER_ERROR": "Hubo algunos problemas con la información ingresada. Por favor, revisa tus datos.",
     "CONFIRM_MSG": "¡Gracias por confirmar tu correo electrónico! Tu cuenta ha sido verificada con éxito. Ahora puedes iniciar sesión y empezar a explorar.",
@@ -503,10 +528,15 @@
   },
   "FORGET_PASSWORD_REQUEST": {
     "TITLE": "Restablecer su contraseña",
-    "DESCRIPTION": "Por favor, ingrese su ID de usuario para continuar con el proceso de recuperación de contraseña.",
+    "DESCRIPTION": "Introduzca su ID de usuario o el correo electrónico asociado a su cuenta.",
     "USER_ID": "ID de usuario",
     "CONFIRM": "Confirmar",
-    "SUBMIT_MESSAGE": "Su solicitud de recuperación de contraseña ha sido enviada con éxito. Por favor, revise su correo electrónico para obtener más instrucciones."
+    "SUBMIT_MESSAGE": "Su solicitud de recuperación de contraseña ha sido enviada con éxito. Por favor, revise su correo electrónico para obtener más instrucciones.",
+    "REQUEST_ERROR": "No se pudo solicitar el restablecimiento. Inténtelo de nuevo.",
+    "IDENTIFIER": "ID de usuario o correo electrónico",
+    "IDENTIFIER_REQUIRED": "Introduzca un ID de usuario o un correo electrónico válido.",
+    "ACCOUNT_NOT_FOUND": "No se encontró una cuenta con ese ID o correo.",
+    "USER_ID_NEEDED": "Este correo está asociado a varias cuentas. Introduzca su ID de usuario."
   },
   "PLUGIN_MAP_DESCRIPTIONS": {
     "HIGH_RES_FLOOD": "Mapa de Inundación basado en SAR de Alta Resolución",

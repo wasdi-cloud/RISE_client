@@ -10,6 +10,7 @@ import {
   ConfirmInvitedUserRegistrationComponent
 } from './views/confirm-invited-user-registration/confirm-invited-user-registration.component';
 import {authGuard} from './auth/auth.guard';
+import {riseAdminGuard} from './auth/rise-admin.guard';
 import {subscriptionsGuard} from './auth/subscriptions.guard';
 import {isLoggedGuard} from './auth/is-logged.guard';
 import {
@@ -32,6 +33,7 @@ import {AboutComponent} from "./views/about/about.component";
 import {ContactComponent} from "./views/contact/contact.component";
 
 export const routes: Routes = [
+  {path: 'admin', redirectTo: 'account/admin', pathMatch: 'full'},
   {path: '', component: PublicHomeComponent},
   {path: 'platform', component: PlatformComponent},
   {path: 'impact-stories', component: ImpactStoriesComponent},
@@ -48,6 +50,7 @@ export const routes: Routes = [
       { path: 'organization', component: UserOrganizationComponent },
       { path: 'subscriptions', component: UserSubscriptionsComponent, canActivate: [subscriptionsGuard] },
       { path: 'area-of-operations', component: AreaOfOperationsComponent },
+      { path: 'admin', loadComponent: () => import('./views/admin/admin.component').then(oModule => oModule.AdminComponent), canActivate: [riseAdminGuard] },
     ]
   },
   {path: 'events/:aoiId', component: EventsComponent, canActivate: [authGuard]},

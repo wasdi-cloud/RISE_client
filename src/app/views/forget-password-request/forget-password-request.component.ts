@@ -3,11 +3,11 @@ import {RiseButtonComponent} from "../../components/rise-button/rise-button.comp
 import {RiseToolbarComponent} from "../../components/rise-toolbar/rise-toolbar.component";
 import {RiseTextInputComponent} from "../../components/rise-text-input/rise-text-input.component";
 import {NgIf} from "@angular/common";
-import {TranslateModule} from "@ngx-translate/core";
+import {TranslateModule, TranslateService} from "@ngx-translate/core";
 import {Router} from "@angular/router";
 import {UserService} from "../../services/api/user.service";
 import {NotificationsDialogsService} from "../../services/notifications-dialogs.service";
-import {Subject, takeUntil} from "rxjs";
+import {finalize, Subject, takeUntil} from "rxjs";
 
 @Component({
   selector: 'app-forget-password-request',
@@ -23,9 +23,10 @@ import {Subject, takeUntil} from "rxjs";
   styleUrl: './forget-password-request.component.css'
 })
 export class ForgetPasswordRequestComponent implements OnDestroy {
-  m_sUserId: string;
-  m_bValidUserId: boolean = true;
-  m_sErrorInput: string = "Please Input your User Id";
+  m_sIdentifier: string = '';
+  m_bLoading = false;
+  m_bValidIdentifier: boolean = true;
+  m_sErrorInput: string = 'FORGET_PASSWORD_REQUEST.IDENTIFIER_REQUIRED';
   m_bRequestSent = false;
   private m_oDestroy$: Subject<void> = new Subject<void>();
 
@@ -33,6 +34,7 @@ export class ForgetPasswordRequestComponent implements OnDestroy {
     private m_oRouter: Router,
     private m_oUserService: UserService,
     private m_oNotificationService: NotificationsDialogsService,
+    private m_oTranslate: TranslateService,
   ) {
 
   }
@@ -43,36 +45,26 @@ export class ForgetPasswordRequestComponent implements OnDestroy {
   }
 
   sendRequest() {
-    if (this.m_sUserId) {
-      this.m_oUserService.forgetPassword(this.m_sUserId).pipe(takeUntil(this.m_oDestroy$)).subscribe({
+    if (this.m_bLoading) return;
+    const sIdentifier = this.m_sIdentifier.trim();
+    this.m_bValidIdentifier = !!sIdentifier &&
+      (!sIdentifier.includes('@') || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sIdentifier));
+    if (this.m_bValidIdentifier) {
+      this.m_bLoading = true;
+      this.m_oUserService.forgetPassword(sIdentifier)
+        .pipe(takeUntil(this.m_oDestroy$), finalize(() => this.m_bLoading = false)).subscribe({
         next: (oResponse) => {
           this.m_bRequestSent = true;
         },
         error: (oError) => {
-          if (oError.error.errorStringCodes) {
-            this.handleAPIErrors(oError.error.errorStringCodes);
-          }
-
+          console.error('Password recovery request failed', oError);
+          const sKey = oError.status === 409 ? 'FORGET_PASSWORD_REQUEST.USER_ID_NEEDED'
+            : oError.status === 403 ? 'FORGET_PASSWORD_REQUEST.ACCOUNT_NOT_FOUND'
+              : 'FORGET_PASSWORD_REQUEST.REQUEST_ERROR';
+          this.m_oNotificationService.openInfoDialog(this.m_oTranslate.instant(sKey), 'danger');
         }
       })
-    } else {
-      this.m_bValidUserId = false;
     }
-
-  }
-
-  handleAPIErrors(asStringCodes): void {
-    asStringCodes.forEach((sCode) => {
-      if (sCode.includes('ERROR_API_USERID_NOT_FOUND')) {
-        this.m_oNotificationService.openInfoDialog("This user does not exist", 'danger', "Error");
-      } else {
-        this.m_oNotificationService.openSnackBar(
-          "Something went wrong",
-          "Error",
-          "danger"
-        )
-      }
-    });
 
   }
 

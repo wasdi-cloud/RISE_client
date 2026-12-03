@@ -1,4 +1,30 @@
 {
+  "ADMIN_DASHBOARD": {
+    "TITLE": "Admin dashboard",
+    "USERS": "Users",
+    "ORGANIZATIONS": "Organisations",
+    "REFRESH": "Refresh",
+    "LOADING": "Loading...",
+    "NAME": "Name",
+    "EMAIL": "Email",
+    "USER_ID": "User ID",
+    "ROLE": "Role",
+    "ORGANIZATION_ID": "Organisation ID",
+    "ACTIONS": "Actions",
+    "PROTECTED": "Database-managed",
+    "DELETE": "Delete",
+    "EMPTY": "No records found",
+    "PREVIOUS": "Previous",
+    "NEXT": "Next",
+    "CONFIRM_USER": "Permanently delete this user? This cannot be undone.",
+    "CONFIRM_ORGANIZATION": "Permanently delete this organisation? Only empty organisations can be deleted.",
+    "LOAD_ERROR": "Unable to load records. Please try again.",
+    "NOT_EMPTY": "The organisation is not empty or the record changed. Refresh and try again.",
+    "DELETE_ERROR": "Deletion failed. Check your permissions and try again.",
+    "CAN_CREATE_AREA": "Can create areas",
+    "UPDATE_ERROR": "Unable to update area-creation permission. Please try again.",
+    "AREA_CREATION_DISABLED": "Your organisation is not allowed to create areas. Please contact the platform administrator."
+  },
   "MAP_CONTROLS": {
     "EDIT": "Edit shapes", "DELETE": "Delete shapes", "NO_EDIT": "No shapes to edit", "NO_DELETE": "No shapes to delete",
     "SETTINGS": "Settings", "FULLSCREEN": "Full screen", "EXIT_FULLSCREEN": "Exit full screen",
@@ -215,7 +241,6 @@
     "PER_AREA_AFFECTED_PIXEL": "Percentage of Affected Pixel in Area",
     "ESTIMATED_AREA": "Estimated Area",
     "ESTIMATED_AREA_PIXEL_AFFECTED": "Estimated Area Pixel Affected",
-
     "PER_TOT_AREA_AFFECTED_PIXEL": "Percentage of total Affected Pixel in Area",
     "REFRESH": "Refresh",
     "DOWNLOAD": "Download",
@@ -270,7 +295,7 @@
     "PERSONAL_INFO":"Enter your Personal Information",
     "ORG_INFO": "Enter your Organization's Information",
     "STREET_ADDRESS":"Street Address",
-    "TITLE": "Create a RISE account",
+    "TITLE": "Create an account",
     "STREET_NUMBER": "Street Number",
     "POSTAL_CODE":"Postal Code",
     "BUTTON": "Register",
@@ -562,10 +587,15 @@
   },
   "FORGET_PASSWORD_REQUEST": {
     "TITLE": "Reset Your Password",
-    "DESCRIPTION": "Please enter your User ID to proceed with the password recovery process.",
+    "DESCRIPTION": "Please enter your User ID or the email address associated with your account.",
     "USER_ID": "User Id",
     "CONFIRM": "Confirm",
-    "SUBMIT_MESSAGE": "Your password recovery request has been submitted successfully. Please check your email for further instructions."
+    "SUBMIT_MESSAGE": "Your password recovery request has been submitted successfully. Please check your email for further instructions.",
+    "REQUEST_ERROR": "Unable to request a password reset. Please try again.",
+    "IDENTIFIER": "User ID or email",
+    "IDENTIFIER_REQUIRED": "Please enter a User ID or a valid email address.",
+    "ACCOUNT_NOT_FOUND": "No account was found for this User ID or email.",
+    "USER_ID_NEEDED": "This email is associated with multiple accounts. Please enter your User ID instead."
   },
   "PLUGIN_NAMES": {
     "PLUGIN_FLOOD": "Floods",

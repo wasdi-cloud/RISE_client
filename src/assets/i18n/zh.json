@@ -1,4 +1,30 @@
 {
+  "ADMIN_DASHBOARD": {
+    "TITLE": "管理员控制台",
+    "USERS": "用户",
+    "ORGANIZATIONS": "组织",
+    "REFRESH": "刷新",
+    "LOADING": "加载中...",
+    "NAME": "姓名",
+    "EMAIL": "电子邮件",
+    "USER_ID": "用户ID",
+    "ROLE": "角色",
+    "ORGANIZATION_ID": "组织ID",
+    "ACTIONS": "操作",
+    "PROTECTED": "由数据库管理",
+    "DELETE": "删除",
+    "EMPTY": "未找到记录",
+    "PREVIOUS": "上一页",
+    "NEXT": "下一页",
+    "CONFIRM_USER": "永久删除此用户？此操作无法撤销。",
+    "CONFIRM_ORGANIZATION": "永久删除此组织？只能删除空组织。",
+    "LOAD_ERROR": "无法加载记录，请重试。",
+    "NOT_EMPTY": "组织不为空或记录已更改，请刷新后重试。",
+    "DELETE_ERROR": "删除失败，请检查权限后重试。",
+    "CAN_CREATE_AREA": "允许创建区域",
+    "UPDATE_ERROR": "无法更新区域创建权限，请重试。",
+    "AREA_CREATION_DISABLED": "您的组织无权创建区域，请联系平台管理员。"
+  },
   "MAP_CONTROLS": {
     "EDIT": "编辑图形", "DELETE": "删除图形", "NO_EDIT": "没有可编辑的图形", "NO_DELETE": "没有可删除的图形",
     "SETTINGS": "设置", "FULLSCREEN": "全屏", "EXIT_FULLSCREEN": "退出全屏",
@@ -268,7 +294,7 @@
 		"PERSONAL_INFO": "Enter your Personal Information",
 		"ORG_INFO": "Enter your Organization's Information",
 		"STREET_ADDRESS": "Street Address",
-		"TITLE": "Create a RISE account",
+		"TITLE": "创建账户",
 		"STREET_NUMBER": "Street Number",
 		"POSTAL_CODE": "Postal Code",
 		"BUTTON": "Register",
@@ -556,10 +582,15 @@
 	},
 	"FORGET_PASSWORD_REQUEST": {
 		"TITLE": "Reset Your Password",
-		"DESCRIPTION": "Please enter your User ID to proceed with the password recovery process.",
+		"DESCRIPTION": "请输入用户ID或账户关联的电子邮箱地址。",
 		"USER_ID": "User Id",
 		"CONFIRM": "Confirm",
-		"SUBMIT_MESSAGE": "Your password recovery request has been submitted successfully. Please check your email for further instructions."
+		"SUBMIT_MESSAGE": "Your password recovery request has been submitted successfully. Please check your email for further instructions.",
+		"REQUEST_ERROR": "无法请求重置密码，请重试。",
+		"IDENTIFIER": "用户ID或电子邮箱",
+		"IDENTIFIER_REQUIRED": "请输入用户ID或有效的电子邮箱地址。",
+		"ACCOUNT_NOT_FOUND": "未找到该用户ID或电子邮箱对应的账户。",
+		"USER_ID_NEEDED": "此电子邮箱关联多个账户，请改用用户ID。"
 	},
 	"PLUGIN_NAMES": {
 		"PLUGIN_FLOOD": "Floods",

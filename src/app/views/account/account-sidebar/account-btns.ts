@@ -17,4 +17,10 @@ export const AccountBtns = [
       , "HQ"]
   },
 
+  {
+    labelKey: 'ADMIN_DASHBOARD.TITLE',
+    route: 'admin',
+    icon: 'admin_panel_settings',
+    role: ['RISE_ADMIN'],
+  },
 ];
